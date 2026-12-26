@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DB Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            DB Intelligence
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    لوحة التحكم
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="nav-link" data-section="students">
+                    الطلاب
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="nav-link" data-section="courses">
+                    المواد الدراسية
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="nav-link" data-section="assistant">
+                    المساعد الذكي
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="nav-link" data-section="reports">
+                    التقارير
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="nav-link" data-section="settings">
+                    الإعدادات
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+
+        <!-- الشريط العلوي -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="page-title">لوحة التحكم</h1>
+                <p>نظام تحليل قواعد البيانات الذكي</p>
+            </div>
+
+            <div class="connection-box">
+
+                <span id="connection-status"></span>
+
+                <span id="connection-text">
+                    جاري الاتصال بالخادم...
+                </span>
+
+                <button id="refresh-button">
+                    تحديث البيانات
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- لوحة التحكم -->
+        <section id="dashboard" class="page-section active">
+
+            <h2 class="section-heading">
+                نظرة عامة على النظام
+            </h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>إجمالي الطلاب</h3>
+                    <div class="number" id="students-count">--</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>إجمالي المواد</h3>
+                    <div class="number" id="courses-count">--</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>الجداول المسموحة</h3>
+                    <div class="number" id="tables-count">--</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>حالة النظام</h3>
+                    <div class="number" id="system-status">--</div>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>أحدث الطلاب</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم الطالب</th>
+                                <th>القسم</th>
+                                <th>الدرجة</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dashboard-students">
+
+                            <tr>
+                                <td colspan="4">جاري تحميل البيانات...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <button class="btn" data-go="students">
+                    عرض جميع الطلاب
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- قسم الطلاب -->
+        <section id="students" class="page-section">
+
+            <h2 class="section-heading">
+                إدارة الطلاب
+            </h2>
+
+            <div class="card student-form-card">
+
+                <h2>إضافة طالب جديد</h2>
+
+                <form id="add-student-form">
+
+                    <div class="form-group">
+
+                        <label for="student-name">
+                            اسم الطالب
+                        </label>
+
+                        <input
+                            type="text"
+                            id="student-name"
+                            placeholder="أدخل اسم الطالب"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="student-department">
+                            القسم
+                        </label>
+
+                        <input
+                            type="text"
+                            id="student-department"
+                            placeholder="أدخل القسم"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="student-grade">
+                            الدرجة
+                        </label>
+
+                        <input
+                            type="number"
+                            id="student-grade"
+                            placeholder="أدخل الدرجة"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <button type="submit" id="add-student-button">
+                        إضافة الطالب
+                    </button>
+
+                    <p id="student-message"></p>
+
+                </form>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>قائمة الطلاب</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم الطالب</th>
+                                <th>القسم</th>
+                                <th>الدرجة</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="students-table">
+
+                            <tr>
+                                <td colspan="4">جاري تحميل الطلاب...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- قسم المواد -->
+        <section id="courses" class="page-section">
+
+            <h2 class="section-heading">
+                المواد الدراسية
+            </h2>
+
+            <div class="card">
+
+                <h2>قائمة المواد</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم المادة</th>
+                                <th>عدد الساعات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="courses-table">
+
+                            <tr>
+                                <td colspan="3">جاري تحميل المواد...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- المساعد الذكي -->
+        <section id="assistant" class="page-section">
+
+            <h2 class="section-heading">
+                المساعد الذكي
+            </h2>
+
+            <div class="card assistant-container">
+
+                <div class="assistant-header">
+
+                    <div>
+                        <h2>DB Intelligence Assistant</h2>
+
+                        <p>
+                            اسألني عن بيانات قاعدة البيانات وسأساعدك في تحليلها.
+                        </p>
+                    </div>
+
+                    <span class="assistant-status">
+                        ● متصل
+                    </span>
+
+                </div>
+
+
+                <!-- الأسئلة المقترحة -->
+                <div class="suggested-questions">
+
+                    <button type="button" class="suggestion-btn"
+                        data-question="كم عدد الطلاب؟">
+                        عدد الطلاب
+                    </button>
+
+                    <button type="button" class="suggestion-btn"
+                        data-question="اعرض جميع الطلاب">
+                        عرض الطلاب
+                    </button>
+
+                    <button type="button" class="suggestion-btn"
+                        data-question="كم عدد المواد؟">
+                        عدد المواد
+                    </button>
+
+                    <button type="button" class="suggestion-btn"
+                        data-question="ما متوسط الدرجات؟">
+                        متوسط الدرجات
+                    </button>
+
+                    <button type="button" class="suggestion-btn"
+                        data-question="أعطني ملخص قاعدة البيانات">
+                        ملخص قاعدة البيانات
+                    </button>
+
+                </div>
+
+
+                <!-- مساحة المحادثة -->
+                <div id="chat-messages" class="chat-messages"
+                    aria-live="polite">
+
+                    <div class="chat-message assistant-message">
+
+                        <div class="message-label">
+                            المساعد الذكي
+                        </div>
+
+                        <div class="message-content">
+                            مرحبًا بك! أنا مساعدك الذكي لتحليل قواعد البيانات.
+                            اكتب سؤالك وسأحاول الإجابة عنه.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- نموذج إرسال السؤال -->
+                <form id="chat-form" class="chat-form">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="اكتب سؤالك هنا..."
+                        autocomplete="off"
+                        maxlength="500"
+                        required
+                    >
+
+                    <button type="submit" id="chat-send-button">
+                        إرسال
+                    </button>
+
+                </form>
+
+                <p class="assistant-note">
+                    يتم تحليل الأسئلة من خلال قاعدة البيانات المرتبطة بالنظام.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- التقارير -->
+        <section id="reports" class="page-section">
+
+            <h2 class="section-heading">
+                التقارير
+            </h2>
+
+            <div class="placeholder">
+
+                <p>قسم التقارير قيد التطوير.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- الإعدادات -->
+        <section id="settings" class="page-section">
+
+            <h2 class="section-heading">
+                الإعدادات
+            </h2>
+
+            <div class="placeholder">
+
+                <p>قسم الإعدادات قيد التطوير.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- التذييل -->
+        <footer>
+            DB Intelligence © 2026
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
